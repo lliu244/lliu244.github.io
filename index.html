@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>charity: water</title>
+
+  <style>
+    :root {
+      --yellow: #FFC907;
+      --navy: #102341;
+      --soft-blue: #EAF4FF;
+      --gray: #5D6975;
+      --light: #FFFFFF;
+      --bg: #F5F7FA;
+      --border: #D8E2EF;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 100% - 2rem);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .site-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .main-nav a {
+      color: var(--navy);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--yellow);
+    }
+
+    .brand {
+      display: inline-block;
+      padding: 1.2rem 0;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(16,35,65,0.95));
+      display: flex;
+      align-items: center;
+      color: var(--light);
+      padding: 4rem 0;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .hero-logo {
+      width: 180px;
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 10px 25px rgba(0,0,0,0.18));
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height: 1.02;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-shadow: 0 24px 44px rgba(0, 0, 0, 0.26);
+    }
+
+    .hero-text {
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 46rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.8rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 14px 30px rgba(16, 35, 65, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--light);
+    }
+
+    .btn-secondary {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(16, 35, 65, 0.18);
+      outline: none;
+    }
+
+    .btn:focus-visible {
+      box-shadow: 0 0 0 4px rgba(255, 201, 7, 0.35);
+    }
+
+    main {
+      padding: 4rem 0;
+    }
+
+    .section-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(15, 40, 90, 0.05);
+      margin-bottom: 2.5rem;
+      padding: 3rem;
+    }
+
+    .section-card.cta {
+      background: var(--navy);
+      color: var(--light);
+      border-color: transparent;
+      box-shadow: 0 22px 50px rgba(16, 35, 65, 0.18);
+    }
+
+    .section-card.cta .cta-text,
+    .section-card.cta .cta-heading {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .section-card.cta .btn-primary {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story-heading,
+    .cta-heading,
+    .impact-heading {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      margin-bottom: 1rem;
+    }
+
+    .story-text p,
+    .cta-text,
+    .footer-text {
+      color: var(--gray);
+    }
+
+    .story-text p {
+      margin-bottom: 1rem;
+    }
+
+    .story-img {
+      overflow: hidden;
+      border-radius: var(--radius);
+      min-height: 320px;
+    }
+
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .impact-card {
+      background: var(--soft-blue);
+      border: 1px solid rgba(16, 35, 65, 0.08);
+      border-radius: 18px;
+      padding: 1.4rem;
+    }
+
+    .impact-card strong {
+      display: block;
+      font-size: 1.7rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .impact-card span {
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta-text {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .site-footer {
+      padding: 2rem 0;
+      background: var(--navy);
+      color: var(--light);
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-nav a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--yellow);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding: 2rem 0;
+        min-height: auto;
+      }
+      .section-card {
+        padding: 2rem;
+      }
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-nav ul {
+        gap: 1rem;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="brand">charity: water</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <img src="img/cw_logo.png" alt="charity: water logo" class="hero-logo">
+        <h1 id="hero-heading" class="hero-title">Clean water builds stronger communities</h1>
+        <p class="hero-text">Your support brings safe wells, better health, and lasting opportunity to families who need it most.</p>
+        <a href="#donate" class="btn btn-primary" role="button">Donate now</a>
+      </div>
+    </section>
+
+    <section class="section-card story fade-in" id="story" aria-labelledby="story-heading">
+      <div class="story-img">
+        <img src="https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&w=1200&q=80" alt="Young girl standing by a water well">
+      </div>
+      <div class="story-text">
+        <h2 id="story-heading" class="story-heading">A life transformed by clean water</h2>
+        <p>Meet Amina, a young girl who once walked miles each day to collect unsafe water. Thanks to a local well, she now has time to attend school and dream bigger.</p>
+        <p>Clean water is the foundation for better health, education, and long-term progress in communities around the world.</p>
+      </div>
+    </section>
+
+    <section class="section-card impact fade-in" id="impact" aria-labelledby="impact-heading">
+      <div class="container">
+        <h2 id="impact-heading" class="impact-heading">Our results in action</h2>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <strong>24+</strong>
+            <span>communities served with reliable water sources</span>
+          </div>
+          <div class="impact-card">
+            <strong>98%</strong>
+            <span>of families report improved health after project completion</span>
+          </div>
+          <div class="impact-card">
+            <strong>1,200+</strong>
+            <span>people now have safe water close to home</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section-card cta fade-in" aria-labelledby="cta-heading">
+      <div class="container">
+        <h2 id="cta-heading" class="cta-heading">Help more people drink clean water today</h2>
+        <p class="cta-text">Your gift funds well construction, water training, and community support programs that keep water flowing for years to come.</p>
+        <a href="#" class="btn btn-primary" role="button">Donate now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-text">charity: water is a nonprofit organization. Learn more about how your gift can make a lasting difference.</p>
+        <nav class="footer-nav">
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Work</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple scroll animation for fade-in effects
+    // This code adds a 'visible' class to elements with 'fade-in' class when they come into view
+    function handleScroll() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const windowHeight = window.innerHeight;
+
+      fadeElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150; // Trigger when element is 150px from bottom
+
+        if (elementTop < windowHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    }
+
+    // Run on scroll and on page load
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+  </script>
+</body>
+</html>
